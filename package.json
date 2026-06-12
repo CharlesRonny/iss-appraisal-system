@@ -1,0 +1,44 @@
+{
+  "name": "iss-staff-appraisal",
+  "version": "1.0.0",
+  "description": "ISS Staff Appraisal System",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "sc.iss.appraisal",
+    "productName": "ISS Staff Appraisal",
+    "copyright": "Independent School Seychelles",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "assets/**/*"],
+    "win": {
+      "target": [
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "nsis",     "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ISS Staff Appraisal"
+    },
+    "portable": {
+      "artifactName": "ISS_Staff_Appraisal_Portable.exe"
+    }
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "electron": "^28.3.0",
+    "electron-builder": "^24.9.1"
+  }
+}

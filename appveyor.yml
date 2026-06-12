@@ -1,0 +1,32 @@
+version: 1.0.{build}
+
+image: Visual Studio 2022
+
+platform: x64
+
+environment:
+  node_version: 20
+
+install:
+  - ps: Install-Product node $env:node_version x64
+  - node --version
+  - npm --version
+  - npm install --legacy-peer-deps
+
+build_script:
+  - npm run build
+
+artifacts:
+  - path: dist\*.exe
+    name: ISS_Staff_Appraisal_Installer
+  - path: dist\win-unpacked\**\*
+    name: ISS_Staff_Appraisal_Unpacked
+
+deploy: off
+
+notifications:
+  - provider: Email
+    to:
+      - a.esparon@iss.sc
+    on_build_success: true
+    on_build_failure: true

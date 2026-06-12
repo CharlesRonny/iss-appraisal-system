@@ -1,0 +1,134 @@
+# ISS Staff Appraisal System — Cloud Build Guide
+# How to get your .exe installer using AppVeyor (free, no Node.js needed)
+
+=======================================================
+ WHAT YOU NEED
+=======================================================
+- A free GitHub account (github.com)
+- A free AppVeyor account (appveyor.com)
+- The iss-electron folder from this zip
+- About 20 minutes
+
+=======================================================
+ STEP 1 — Create a GitHub account (if you don't have one)
+=======================================================
+1. Go to https://github.com
+2. Click "Sign up"
+3. Enter your email, create a password, choose a username
+4. Verify your email address
+
+=======================================================
+ STEP 2 — Create a new GitHub repository
+=======================================================
+1. Log in to github.com
+2. Click the green "New" button (top left)
+3. Repository name: iss-appraisal-system
+4. Set to Private
+5. Do NOT tick "Add a README"
+6. Click "Create repository"
+
+=======================================================
+ STEP 3 — Upload the project files to GitHub
+=======================================================
+1. On the new repository page, click "uploading an existing file"
+   (the link in the middle of the page)
+2. Open the iss-electron folder on your computer
+3. Select ALL files and folders inside it:
+      appveyor.yml
+      package.json
+      src/  (the whole folder)
+      assets/ (the whole folder)
+4. Drag them all into the GitHub upload area
+5. Scroll down, click "Commit changes"
+6. Wait for the upload to finish
+
+IMPORTANT: Make sure appveyor.yml is in the ROOT of the
+repository (not inside a subfolder).
+
+=======================================================
+ STEP 4 — Create an AppVeyor account
+=======================================================
+1. Go to https://appveyor.com
+2. Click "Sign up for free"
+3. Click "GitHub" to sign up with your GitHub account
+   (easiest — links them together automatically)
+4. Authorise AppVeyor to access your GitHub
+
+=======================================================
+ STEP 5 — Connect your repository to AppVeyor
+=======================================================
+1. In AppVeyor, click "New project"
+2. Select "GitHub" as the source
+3. Find "iss-appraisal-system" in the list
+4. Click "Add" next to it
+
+=======================================================
+ STEP 6 — Start the build
+=======================================================
+1. AppVeyor will detect the appveyor.yml file automatically
+2. Click "New build" (or it may start automatically)
+3. Wait 10-15 minutes for the build to complete
+4. You will see a green tick when it succeeds
+
+=======================================================
+ STEP 7 — Download your .exe
+=======================================================
+1. Click on the completed build
+2. Click the "Artifacts" tab
+3. You will see two files:
+      ISS_Staff_Appraisal_Portable.exe   (run without installing)
+      ISS_Staff_Appraisal_Setup.exe      (installs properly)
+4. Click to download either one
+
+RECOMMENDED: Download the Setup.exe — it installs the app
+properly, creates a desktop shortcut, and appears in
+Start Menu and Add/Remove Programs.
+
+=======================================================
+ STEP 8 — Install on your school computers
+=======================================================
+1. Copy the Setup.exe to a USB drive
+2. On each school computer, double-click Setup.exe
+3. Follow the installer (click Next, choose install folder)
+4. The app opens automatically after install
+5. First login: superadmin / SuperAdmin2025
+   CHANGE THIS PASSWORD IMMEDIATELY after first login.
+
+=======================================================
+ YOUR DATABASE FILE
+=======================================================
+The database is a single file stored at:
+  Windows: C:\Users\[YourName]\AppData\Roaming\ISS Staff Appraisal\iss_appraisal.db
+
+TO BACK UP: Use the Backup button inside the app.
+The app will ask where to save the .db file.
+
+TO SHARE DATABASE ACROSS COMPUTERS (multi-user):
+1. Copy the database to a shared network folder
+   e.g. \\server\shared\ISS_Appraisal\iss_appraisal.db
+2. Open the app on each computer
+3. On the login screen, the app will ask for the
+   network path on first run
+
+=======================================================
+ CREDENTIALS (defaults — change immediately)
+=======================================================
+Super Admin:  superadmin / SuperAdmin2025
+Manager:      Set by Super Admin after login
+Appraisee:    Select name + PIN set by Manager
+
+=======================================================
+ IF THE BUILD FAILS
+=======================================================
+- Check that appveyor.yml is in the ROOT folder
+- Check that package.json is also in the ROOT folder
+- Check that the src/ folder contains main.js, preload.js,
+  index.html, and renderer.js
+- Re-run the build by clicking "New build" in AppVeyor
+- If it still fails, the build log will show the error
+
+=======================================================
+ NEED HELP?
+=======================================================
+Email the build log from AppVeyor to your IT support.
+The log shows exactly what went wrong on which line.
